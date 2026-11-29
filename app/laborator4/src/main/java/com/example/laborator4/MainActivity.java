@@ -4,11 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ListView;
-import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -16,9 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +28,6 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-
         Button btnDeschideActivitate3 = findViewById(R.id.DeschidereActivitate3);
         btnDeschideActivitate3.setOnClickListener(v -> {
 
@@ -42,7 +38,14 @@ public class MainActivity extends AppCompatActivity {
 
         });
 
-
+        Button btnPOZE = findViewById(R.id.button_POZE);
+        btnPOZE.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent it = new Intent(MainActivity.this, ActivitatePOZE.class);
+                startActivity(it);
+            }
+        });
 
 
     }
@@ -51,8 +54,7 @@ public class MainActivity extends AppCompatActivity {
     public void deschideActivitateAdaugare(View view) {
 
         Intent it = new Intent(this, Adauga_Imprimanta.class);
-        startActivityForResult(it , 10);
-
+        startActivityForResult(it, 10);
 
 
     }
@@ -63,14 +65,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    ArrayList<Imprimanta> listaImprimante  = new ArrayList<>();
+    ArrayList<Imprimanta> listaImprimante = new ArrayList<>();
 
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if((requestCode == 10 || requestCode == 20) && resultCode == RESULT_OK && data != null){
+        if ((requestCode == 10 || requestCode == 20) && resultCode == RESULT_OK && data != null) {
 
             Bundle bundle = data.getExtras();
 
@@ -83,26 +85,13 @@ public class MainActivity extends AppCompatActivity {
 
                 Imprimanta imprimanta = new Imprimanta(marca, model, estePornita, areWIFI, notaTiparire);
 
-                listaImprimante.add(imprimanta);
+                if (imprimanta != null) {
+                    listaImprimante.add(imprimanta);
+                }
+
+
             }
 
-
-
-
         }
-
     }
-
-
-
-
 }
-
-
-
-
-
-
-
-
-

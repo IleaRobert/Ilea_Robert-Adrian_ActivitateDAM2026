@@ -9,6 +9,14 @@ public class Imprimanta implements Serializable {
     boolean areWIFI;
     float notaTiparire;
 
+    public Imprimanta(String marca, String model, boolean estePornita, boolean areWIFI, float notaTiparire) {
+        this.marca = marca;
+        this.model = model;
+        this.estePornita = estePornita;
+        this.areWIFI = areWIFI;
+        this.notaTiparire = notaTiparire;
+    }
+
     public String getMarca() {
         return marca;
     }
@@ -49,14 +57,6 @@ public class Imprimanta implements Serializable {
         this.notaTiparire = notaTiparire;
     }
 
-    public Imprimanta(String marca, String model, boolean estePornita, boolean areWIFI, float notaTiparire) {
-        this.marca = marca;
-        this.model = model;
-        this.estePornita = estePornita;
-        this.areWIFI = areWIFI;
-        this.notaTiparire = notaTiparire;
-    }
-
     @Override
     public String toString() {
         return "Imprimanta{" +
@@ -67,5 +67,4 @@ public class Imprimanta implements Serializable {
                 ", notaTiparire=" + notaTiparire +
                 '}';
     }
-
 }

@@ -17,6 +17,12 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Adauga_Imprimanta extends AppCompatActivity {
 
+    private EditText etmarca;
+    private EditText etmodel;
+    private Switch sw;
+    private CheckBox cb;
+    private RatingBar rb;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
