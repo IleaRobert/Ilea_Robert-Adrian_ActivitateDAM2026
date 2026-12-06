@@ -1,8 +1,17 @@
 package com.example.laborator4;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
 import java.io.Serializable;
 
+@Entity(tableName = "Imprimanta")
 public class Imprimanta implements Serializable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
+
     String marca;
     String model;
     boolean estePornita;
@@ -15,6 +24,14 @@ public class Imprimanta implements Serializable {
         this.estePornita = estePornita;
         this.areWIFI = areWIFI;
         this.notaTiparire = notaTiparire;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getMarca() {
@@ -60,7 +77,8 @@ public class Imprimanta implements Serializable {
     @Override
     public String toString() {
         return "Imprimanta{" +
-                "marca='" + marca + '\'' +
+                "id=" + id +
+                ", marca='" + marca + '\'' +
                 ", model='" + model + '\'' +
                 ", estePornita=" + estePornita +
                 ", areWIFI=" + areWIFI +

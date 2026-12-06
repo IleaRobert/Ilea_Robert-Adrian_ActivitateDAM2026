@@ -9,6 +9,8 @@ import android.widget.EditText;
 import android.widget.RatingBar;
 import android.widget.Switch;
 
+import androidx.room.Room;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -50,6 +52,11 @@ public class Adauga_Imprimanta extends AppCompatActivity {
         Boolean areWIFI = cb.isChecked();
         Float notaTiparire = rb.getRating();
 
+        Imprimanta imprimanta = new Imprimanta(marca, model, estePornita, areWIFI, notaTiparire);
+
+        ImprimantaDatabase database = Room.databaseBuilder(this, ImprimantaDatabase.class, "ImprimantaDatabase").allowMainThreadQueries().build();
+
+        database.imprimantaDAO().insertImprimanta(imprimanta);
 
 
         Bundle bundle = new Bundle();

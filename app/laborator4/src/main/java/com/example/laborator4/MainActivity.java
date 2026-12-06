@@ -13,8 +13,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.List;
+import android.widget.Toast;
+import androidx.room.Room;
 
 public class MainActivity extends AppCompatActivity {
+    private static ImprimantaDatabase database;
 
 
     @Override
@@ -22,6 +26,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        
+        database = Room.databaseBuilder(
+                this,
+                ImprimantaDatabase.class,
+                "ImprimantaDatabase"
+        ).allowMainThreadQueries().build();
+        
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -50,6 +61,15 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    public void selectMethod(View view) {
+        List<Imprimanta> imprimante = database.imprimantaDAO().getAllImprimante();
+        Toast.makeText(this, imprimante.toString(), Toast.LENGTH_SHORT).show();
+    }
+
+    public void insertMethod(View view) {
+        Imprimanta imprimanta = new Imprimanta("HP", "LaserJet", true, true, 9.5f);
+        database.imprimantaDAO().insertImprimanta(imprimanta);
+    }
 
     public void deschideActivitateAdaugare(View view) {
 
