@@ -21,6 +21,9 @@ public class MainActivity extends AppCompatActivity {
     private static ImprimantaDatabase database;
 
 
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -82,6 +85,11 @@ public class MainActivity extends AppCompatActivity {
     public void deschideActivitateAdaugareAI(View view) {
         Intent it = new Intent(this, Adauga_Imprimanta_AI.class);
         startActivityForResult(it, 20);
+    }
+
+    public void deschideActivitateFavorite(View view) {
+        Intent it = new Intent(this, ActivitateFavorite.class);
+        startActivity(it);
     }
 
 

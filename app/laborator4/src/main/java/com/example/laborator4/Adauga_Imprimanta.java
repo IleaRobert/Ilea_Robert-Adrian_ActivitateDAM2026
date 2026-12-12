@@ -17,6 +17,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+
 public class Adauga_Imprimanta extends AppCompatActivity {
 
     private EditText etmarca;
@@ -54,6 +58,8 @@ public class Adauga_Imprimanta extends AppCompatActivity {
 
         Imprimanta imprimanta = new Imprimanta(marca, model, estePornita, areWIFI, notaTiparire);
 
+        salveazaInFisier(imprimanta);
+
         ImprimantaDatabase database = Room.databaseBuilder(this, ImprimantaDatabase.class, "ImprimantaDatabase").allowMainThreadQueries().build();
 
         database.imprimantaDAO().insertImprimanta(imprimanta);
@@ -73,5 +79,22 @@ public class Adauga_Imprimanta extends AppCompatActivity {
         setResult(RESULT_OK, it);
         finish();
 
+    }
+
+    private void salveazaInFisier(Imprimanta imprimanta) {
+        try {
+            FileOutputStream fos = openFileOutput("imprimante.txt", MODE_APPEND);
+            OutputStreamWriter writer = new OutputStreamWriter(fos);
+            String linie = imprimanta.getMarca() + ";" +
+                    imprimanta.getModel() + ";" +
+                    imprimanta.isEstePornita() + ";" +
+                    imprimanta.isAreWIFI() + ";" +
+                    imprimanta.getNotaTiparire() + "\n";
+            writer.write(linie);
+            writer.close();
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

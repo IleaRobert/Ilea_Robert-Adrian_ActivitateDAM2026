@@ -1,6 +1,7 @@
 package com.example.laborator4;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -74,15 +75,24 @@ public class Activitate_3 extends AppCompatActivity {
         });
 
         listView.setOnItemLongClickListener((parent, view, position, id) -> {
-            Imprimanta imprimantaDeSters = lista.get(position);
-            lista.remove(position);
-            adapter.notifyDataSetChanged();
-            
-            if (imprimantaDeSters.getId() > 0) {
-                ImprimantaDatabase databaseStergere = Room.databaseBuilder(this, ImprimantaDatabase.class, "ImprimantaDatabase").allowMainThreadQueries().build();
-                databaseStergere.imprimantaDAO().delete(imprimantaDeSters);
-            }
-            
+            Imprimanta imprimantaSelectata = lista.get(position);
+
+            SharedPreferences sp;
+            sp = getSharedPreferences("sharedPref", MODE_PRIVATE);
+            SharedPreferences.Editor editor = sp.edit();
+
+            int count = sp.getInt("count", 0);
+            String textObiect = imprimantaSelectata.getMarca() + ";" +
+                    imprimantaSelectata.getModel() + ";" +
+                    imprimantaSelectata.isEstePornita() + ";" +
+                    imprimantaSelectata.isAreWIFI() + ";" +
+                    imprimantaSelectata.getNotaTiparire();
+
+            editor.putString("favorite_" + count, textObiect);
+            editor.putInt("count", count + 1);
+            editor.commit();
+
+            Toast.makeText(getApplicationContext(), "Salvat la favorite: " + imprimantaSelectata.getMarca(), Toast.LENGTH_SHORT).show();
             return true;
         });
     }
